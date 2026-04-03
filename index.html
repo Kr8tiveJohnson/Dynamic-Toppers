@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍟 Dynamic Toppers | The Home of Small Chops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .active-section { display: block; animation: fadeIn 0.3s ease; }
+        .hidden-section { display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="fixed w-full z-50 glass shadow-sm border-b border-orange-100">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center cursor-pointer" onclick="showSection('home')">
+                <span class="text-2xl font-bold text-orange-600">🍟Dynamic<span class="text-gray-900">Toppers</span></span>
+            </div>
+
+            <nav class="hidden lg:flex space-x-8 font-medium">
+                <button onclick="showSection('home')" class="hover:text-orange-500 transition">Home</button>
+                <button onclick="showSection('menu')" class="hover:text-orange-500 transition">Menu</button>
+                <button onclick="showSection('packages')" class="hover:text-orange-500 transition">Packages</button>
+                <button onclick="showSection('about')" class="hover:text-orange-500 transition">About</button>
+                <button onclick="showSection('contact')" class="hover:text-orange-500 transition">Contact</button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="showSection('login')" class="hidden sm:block bg-gray-100 px-4 py-2 rounded-lg hover:bg-gray-200 transition text-sm font-semibold">Sign In</button>
+                <button onclick="showSection('cart')" class="relative p-2 bg-orange-100 text-orange-600 rounded-full">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+                </button>
+                <button class="lg:hidden" onclick="toggleMobileMenu()"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-[60] hidden flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button onclick="toggleMobileMenu()" class="absolute top-5 right-5 text-gray-500"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <button onclick="handleNav('home')">Home</button>
+        <button onclick="handleNav('menu')">Menu</button>
+        <button onclick="handleNav('packages')">Packages</button>
+        <button onclick="handleNav('about')">About</button>
+        <button onclick="handleNav('contact')">Contact</button>
+        <button onclick="handleNav('login')" class="text-orange-600">Account</button>
+    </div>
+
+    <main class="pt-16">
+        
+        <section id="home" class="active-section">
+            <div class="relative min-h-[80vh] flex items-center justify-center text-center px-4 bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 text-white overflow-hidden">
+                <div class="z-10 max-w-4xl">
+                    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-md">Small Chops for<br><span class="text-yellow-300">Any Occasion</span></h1>
+                    <p class="text-lg md:text-xl mb-10 opacity-90 max-w-2xl mx-auto">Fresh, hot, and delivered within 24 hours. Experience the best snacks in town.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showSection('menu')" class="bg-white text-orange-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:scale-105 transition">View Menu</button>
+                        <button onclick="showSection('packages')" class="border-2 border-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-orange-600 transition">Bulk Packages</button>
+                    </div>
+                </div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-orange-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-red-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+            </div>
+
+            <div class="container mx-auto px-4 py-20">
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-orange-50 text-center hover:shadow-lg transition">
+                        <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-orange-600"><i data-lucide="truck"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Fast Delivery</h3>
+                        <p class="text-gray-500">From our kitchen to your door in record time across the city.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-orange-50 text-center hover:shadow-lg transition">
+                        <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-orange-600"><i data-lucide="heart"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Freshly Made</h3>
+                        <p class="text-gray-500">We don't stock. Every order is prepared fresh specifically for you.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-orange-50 text-center hover:shadow-lg transition">
+                        <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-orange-600"><i data-lucide="award"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Events Pro</h3>
+                        <p class="text-gray-500">Handling weddings, corporate events, and parties with ease.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="hidden-section container mx-auto px-4 py-12">
+            <div class="max-w-xl mx-auto text-center mb-10">
+                <h2 class="text-4xl font-bold mb-4">Our Menu</h2>
+                <p class="text-gray-500">Select individual items to create your perfect snack box.</p>
+            </div>
+            
+            <div id="menuGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
+                </div>
+        </section>
+
+        <section id="packages" class="hidden-section container mx-auto px-4 py-12">
+            <h2 class="text-4xl font-bold text-center mb-12">Event Packages</h2>
+            <div id="packageGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                </div>
+        </section>
+
+        <section id="about" class="hidden-section container mx-auto px-4 py-16">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <img src="images/Dynamic Logo.png" class="rounded-[2rem] shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 bg-yellow-400 p-8 rounded-2xl hidden md:block">
+                        <p class="font-bold text-3xl">5+</p>
+                        <p class="text-sm">Years of Taste</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <h2 class="text-4xl font-bold text-orange-600">Dynamic Toppers</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">Dynamic Toppers is a fast-growing small chops brand committed to delivering fresh, delicious, and affordable snacks for every occasion.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-white border rounded-xl font-bold">✔️ 100% Hygiene</div>
+                        <div class="p-4 bg-white border rounded-xl font-bold">✔️ Top Ingredients</div>
+                        <div class="p-4 bg-white border rounded-xl font-bold">✔️ Custom Orders</div>
+                        <div class="p-4 bg-white border rounded-xl font-bold">✔️ Event Ready</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="hidden-section container mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <div class="md:w-1/3 bg-orange-600 p-10 text-white space-y-8">
+                    <h3 class="text-2xl font-bold">Contact Info</h3>
+                    <div class="flex items-center gap-4"><i data-lucide="phone"></i> <span>+234 706 289 4547</span></div>
+                    <div class="flex items-center gap-4"><i data-lucide="mail"></i> <span>hello@dynamic.com</span></div>
+                    <div class="flex items-center gap-4"><i data-lucide="map-pin"></i> <span>Lagos, Nigeria</span></div>
+                </div>
+                <form class="md:w-2/3 p-10 space-y-4">
+                    <h2 class="text-2xl font-bold mb-6">Send us a message</h2>
+                    <input type="text" placeholder="Your Name" class="w-full p-4 bg-gray-50 border rounded-xl outline-none focus:border-orange-500">
+                    <input type="email" placeholder="Email Address" class="w-full p-4 bg-gray-50 border rounded-xl outline-none focus:border-orange-500">
+                    <textarea placeholder="Message" class="w-full p-4 bg-gray-50 border rounded-xl outline-none h-32 focus:border-orange-500"></textarea>
+                    <button type="submit" class="w-full bg-orange-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-orange-700 transition">Submit Request</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="login" class="hidden-section container mx-auto px-4 py-16">
+            <div class="max-w-md mx-auto bg-white p-10 rounded-3xl shadow-2xl border-t-8 border-orange-600 text-center">
+                <h2 class="text-3xl font-bold mb-2">Welcome Back</h2>
+                <p class="text-gray-400 mb-8">Login to manage your orders</p>
+                <div class="space-y-4">
+                    <input type="text" placeholder="Username" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-orange-500">
+                    <input type="password" placeholder="Password" class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-orange-500">
+                    <button class="w-full bg-orange-600 text-white py-4 rounded-xl font-bold hover:bg-orange-700 shadow-lg">Sign In</button>
+                    <p class="text-sm pt-4">Don't have an account? <button onclick="showSection('register')" class="text-orange-600 font-bold underline">Register</button></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="hidden-section container mx-auto px-4 py-16">
+            <div class="max-w-md mx-auto bg-white p-10 rounded-3xl shadow-2xl border-t-8 border-orange-600 text-center">
+                <h2 class="text-3xl font-bold mb-2">Join Us</h2>
+                <p class="text-gray-400 mb-8">Create your account 🚀</p>
+                <div class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-4 border rounded-xl outline-none">
+                    <input type="email" placeholder="Email Address" class="w-full p-4 border rounded-xl outline-none">
+                    <input type="password" placeholder="Create Password" class="w-full p-4 border rounded-xl outline-none">
+                    <button class="w-full bg-gray-900 text-white py-4 rounded-xl font-bold shadow-lg">Register Account</button>
+                    <p class="text-sm pt-4">Already a member? <button onclick="showSection('login')" class="text-orange-600 font-bold underline">Login</button></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="hidden-section container mx-auto px-4 py-12">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3"><i data-lucide="shopping-basket" class="text-orange-600"></i> Your Cart</h2>
+                <div id="cartItemsList" class="space-y-6 mb-10">
+                    </div>
+                <div class="border-t pt-6">
+                    <div class="flex justify-between text-2xl font-bold mb-8">
+                        <span>Grand Total:</span>
+                        <span id="cartTotalText" class="text-orange-600">₦0</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="showSection('menu')" class="flex-1 bg-gray-100 py-4 rounded-2xl font-bold hover:bg-gray-200 transition">Continue Shopping</button>
+                        <button id="checkoutNavBtn" onclick="showSection('checkout')" class="flex-1 bg-orange-600 text-white py-4 rounded-2xl font-bold hover:bg-orange-700 shadow-xl transition disabled:opacity-50">Go to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="hidden-section container mx-auto px-4 py-12">
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-2xl border-b-8 border-green-500">
+                <h2 class="text-3xl font-bold mb-6">Final Step</h2>
+                <form id="payForm" class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-500 px-1">Delivery Details</label>
+                        <input type="text" id="payName" placeholder="Full Name" required class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                        <input type="email" id="payEmail" placeholder="Email Address" required class="w-full p-4 border rounded-xl outline-none focus:ring-2 focus:ring-green-500">
+                        <textarea id="payAddress" placeholder="Full House Address & Landmark" required class="w-full p-4 border rounded-xl outline-none h-24 focus:ring-2 focus:ring-green-500"></textarea>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-2xl flex justify-between items-center mb-6">
+                        <span class="font-bold text-green-800">Total to Pay:</span>
+                        <span id="payTotalText" class="text-3xl font-extrabold text-green-600">₦0</span>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-5 rounded-2xl font-bold text-lg hover:bg-green-700 shadow-2xl transition">Secure Payment</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 py-8 bg-gray-900 text-white text-center">
+        <p class="opacity-70 text-sm">Dynamic Toppers © 2026. Quality • Taste • Trust 🍟</p>
+    </footer>
+
+    <a href="https://wa.me/2347062894547" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition z-[100] flex items-center gap-2">
+        <i data-lucide="message-circle"></i>
+        <span class="hidden sm:inline font-bold">Order on WhatsApp</span>
+    </a>
+
+    <script>
+        // --- DATA ---
+        const menuData = [
+            { id: 1, name: "Puff Puff (10pcs)", price: 2000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316925/puff_puff_hzwk67.jpg" },
+            { id: 2, name: "Beef Samosa (5pcs)", price: 3500, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316925/Samosa_eizgoe.jpg" },
+            { id: 3, name: "Spring Rolls (5pcs)", price: 3000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316928/Spring_Roll_odnlux.jpg" },
+            { id: 4, name: "Chicken Wings", price: 5000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771317105/Chicken_Wings_tfg2cc.jpg" },
+            { id: 5, name: "Buns", price: 2000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316922/Buns_off4ki.jpg" },
+            { id: 6, name: "Mosa (Plantain Ball)", price: 2500, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316925/PlantainChips_cnijqv.jpg" }
+        ];
+
+        const packageData = [
+            { id: 101, name: "Medium Party Pack", price: 40000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316926/small_chops_2_unzoqs.jpg" },
+            { id: 102, name: "Event Pack", price: 35000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771316923/18_Nigerian_party_appetizers_small_chops_-_The_Pretend_Chef_fz0w6o.jpg" },
+            { id: 103, name: "Mega Celebration", price: 150000, img: "https://res.cloudinary.com/dus5lztio/image/upload/v1771317316/Mega_Celebration_uczbhd.jpg" }
+        ];
+
+        // --- CORE NAVIGATION ---
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.replace('active-section', 'hidden-section'));
+            document.getElementById(id).classList.replace('hidden-section', 'active-section');
+            window.scrollTo(0, 0);
+        }
+
+        function handleNav(id) {
+            showSection(id);
+            toggleMobileMenu();
+        }
+
+        function toggleMobileMenu() {
+            const m = document.getElementById('mobileMenu');
+            m.classList.toggle('hidden');
+            m.classList.toggle('flex');
+        }
+
+        // --- CART SYSTEM ---
+        let cart = JSON.parse(localStorage.getItem("dt_cart")) || [];
+
+        function addToCart(item) {
+            const existing = cart.find(c => c.id === item.id);
+            if(existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({...item, qty: 1});
+            }
+            saveAndUpdate();
+            alert(`Added ${item.name} to your pack!`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if(item) {
+                item.qty += delta;
+                if(item.qty < 1) cart = cart.filter(c => c.id !== id);
+                saveAndUpdate();
+            }
+        }
+
+        function saveAndUpdate() {
+            localStorage.setItem("dt_cart", JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            const count = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            const total = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            
+            document.getElementById('cartCount').innerText = count;
+            document.getElementById('cartTotalText').innerText = `₦${total.toLocaleString()}`;
+            document.getElementById('payTotalText').innerText = `₦${total.toLocaleString()}`;
+            document.getElementById('checkoutNavBtn').disabled = (cart.length === 0);
+
+            const cartList = document.getElementById('cartItemsList');
+            if(cart.length === 0) {
+                cartList.innerHTML = `<div class="text-center py-20 text-gray-400">Your cart is empty</div>`;
+            } else {
+                cartList.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <div class="flex items-center gap-4">
+                            <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover">
+                            <div>
+                                <h4 class="font-bold">${item.name}</h4>
+                                <p class="text-orange-600 font-bold text-sm">₦${item.price.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-8 h-8 bg-white rounded shadow text-xl font-bold">-</button>
+                            <span class="font-bold">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-8 h-8 bg-white rounded shadow text-xl font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // --- RENDERERS ---
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = menuData.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition group p-4 border border-gray-100">
+                    <img src="${item.img}" class="w-full h-32 md:h-48 object-cover rounded-2xl mb-4 group-hover:scale-105 transition">
+                    <h3 class="font-bold text-base md:text-lg mb-1">${item.name}</h3>
+                    <p class="text-orange-600 font-bold mb-4">₦${item.price.toLocaleString()}</p>
+                    <button onclick='addToCart(${JSON.stringify(item)})' class="w-full bg-gray-900 text-white py-3 rounded-xl font-bold text-sm hover:bg-orange-600 transition">Add to Pack</button>
+                </div>
+            `).join('');
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packageGrid');
+            grid.innerHTML = packageData.map(pkg => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-orange-50 group">
+                    <div class="relative overflow-hidden">
+                        <img src="${pkg.img}" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">Popular</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">${pkg.name}</h3>
+                        <p class="text-orange-600 font-extrabold text-2xl mb-6">₦${pkg.price.toLocaleString()}</p>
+                        <button onclick='addToCart(${JSON.stringify(pkg)})' class="w-full bg-orange-600 text-white py-4 rounded-2xl font-bold shadow-lg hover:bg-orange-700 transition">Select Package</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- PAYMENT HANDLER ---
+        document.getElementById("payForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const total = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            
+            let handler = PaystackPop.setup({
+                key: 'pk_test_c16e52d087e9224ed67b154be735eb1f650c2b48',
+                email: document.getElementById('payEmail').value,
+                amount: total * 100,
+                currency: 'NGN',
+                callback: function(res) {
+                    alert('Success! Reference: ' + res.reference);
+                    cart = [];
+                    saveAndUpdate();
+                    showSection('home');
+                }
+            });
+            handler.openIframe();
+        });
+
+        // INIT
+        lucide.createIcons();
+        renderMenu();
+        renderPackages();
+        updateUI();
+    </script>
+</body>
+</html>
